@@ -1,6 +1,6 @@
 # 04 — The main page hides its next steps in small print
 
-**Status:** open
+**Status:** done
 **Type:** feature
 **Priority:** medium
 **Area:** Website
@@ -46,3 +46,14 @@ and text that is hard to read is read less.
 
 **2026-12-10** Opened, on request: larger text, and on the main page "Twelve Principles" in larger
 type and centered, with "Sign the Manifesto" below it, rather than at the bottom of the page.
+
+**2026-12-10** Done, as decided by Kaya Kupferschmidt: the root size is raised to 112.5 % of the
+browser's default, 18 pixels for most readers, so that every size in `rem` grows with it, the
+narrow layout included. On the main page, "Twelve Principles" stands centered below the tagline in
+1.6 rem, and "Sign the Manifesto" below it in 1.3 rem (1.35 rem and 1.15 rem below 600 pixels),
+both in the color of the links. Both are taken out of the navigation of the main page, which keeps
+"Why Now", "FAQ" and "Legal Notice"; leaving them in the navigation as well was considered and
+rejected. The rule of `AGENTS.md` that every page repeats the same navigation now names the main
+page as its one exception, which also covers the missing link of the main page to itself, noted in
+[03](03-the-website-names-nobody-responsible-for-it.md). The pages were not looked at in a browser
+here, since none is installed where the work was done.

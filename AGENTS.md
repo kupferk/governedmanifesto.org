@@ -60,7 +60,9 @@ Every rule follows from a principle of the manifesto, and is held by a mechanism
 ### Completeness is essential
 
 - Every page repeats the same navigation and the same footer. A change to either is made in every
-  page, in the same commit.
+  page, in the same commit. The main page, `index.html`, is the one exception: its navigation leaves
+  out the main page itself, and the Twelve Principles and the signing of the manifesto, which it
+  shows above the navigation instead, in larger type.
 - A page added to `public/` is added to the navigation of every page.
 
 ### Deliver when the release criteria are met

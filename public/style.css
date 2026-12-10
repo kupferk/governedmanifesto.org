@@ -13,6 +13,10 @@
 
 html, body { margin: 0; padding: 0; }
 
+/* The root size, 112.5 % of the browser's default (18 pixels for most readers); every size in rem
+   grows with it (issue 04). */
+html { font-size: 112.5%; }
+
 body {
   background-color: var(--paper);
   background-image:
@@ -84,6 +88,24 @@ p { margin: 0 0 18px; }
   color: var(--muted);
   margin-top: 40px;
 }
+
+/* The next steps on the main page: the Twelve Principles, and the signing below them (issue 04) */
+.next-steps {
+  margin-top: 48px;
+}
+
+.next-steps p { margin: 0 0 14px; }
+
+.next-steps a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.next-steps a:hover { text-decoration: underline; }
+
+.next-steps .principles-link { font-size: 1.6rem; }
+
+.next-steps .sign-link { font-size: 1.3rem; }
 
 /* Text pages */
 .text { text-align: left; }
@@ -210,5 +232,7 @@ footer {
   main { padding-top: 48px; }
   h1 { font-size: 1.8rem; }
   .values { font-size: 1.25rem; }
+  .next-steps .principles-link { font-size: 1.35rem; }
+  .next-steps .sign-link { font-size: 1.15rem; }
   nav.links a { display: inline-block; margin: 6px 8px; }
 }
