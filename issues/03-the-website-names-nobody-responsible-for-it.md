@@ -62,3 +62,6 @@ as "Legal Notice" at the end of the navigation of every page; the footer is left
 the navigation already reaches the page from every page. Not changed here, being outside this
 issue: the navigation of `index.html` has no link to the manifesto itself, unlike the other pages,
 and `principles.html` indents its body differently from the others.
+
+**2026-12-10** The street of the address is written with a hyphen throughout, as
+Freiherr-vom-Stein-Straße, as the provider decided.
