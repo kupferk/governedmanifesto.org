@@ -57,3 +57,8 @@ rejected. The rule of `AGENTS.md` that every page repeats the same navigation no
 page as its one exception, which also covers the missing link of the main page to itself, noted in
 [03](03-the-website-names-nobody-responsible-for-it.md). The pages were not looked at in a browser
 here, since none is installed where the work was done.
+
+**2026-12-10** On request, "Sign the Manifesto" on the main page is framed by a black line of one
+pixel, in the color of the text, with room around its words, so that it reads more as a button;
+its words are in the color of the text as well. Pointed at, it turns to light words on black. Not
+looked at in a browser here, as before.

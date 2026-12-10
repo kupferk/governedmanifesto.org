@@ -105,7 +105,21 @@ p { margin: 0 0 18px; }
 
 .next-steps .principles-link { font-size: 1.6rem; }
 
-.next-steps .sign-link { font-size: 1.3rem; }
+/* The signing, framed in black so that it reads as a button */
+.next-steps .sign-link {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 24px;
+  font-size: 1.3rem;
+  color: var(--ink);
+  border: 1px solid var(--ink);
+}
+
+.next-steps .sign-link:hover {
+  text-decoration: none;
+  color: var(--paper);
+  background: var(--ink);
+}
 
 /* Text pages */
 .text { text-align: left; }
