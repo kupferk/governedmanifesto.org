@@ -11,3 +11,9 @@ issues are kept is described in [README.md](README.md); those open or in progres
 | No. | Status | Issue |
 |---|---|---|
 | [01](01-a-signature-is-confirmed-but-sent-nowhere.md) | open | The form on sign.html sends a signature nowhere, yet tells the person signing that it has been received and gives them a reference number, and no signature is ever stored, verified or published. |
+
+## Operations
+
+| No. | Status | Issue |
+|---|---|---|
+| [02](02-the-header-of-deploy-sh-describes-another-project.md) | open | The comment at the top of scripts/deploy.sh describes the deployment of a PHP platform with a database, from configuration files in deploy/, while the script uploads public/ alone, with the settings of `.env.<environment>`. |

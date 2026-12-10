@@ -4,6 +4,12 @@ The issues that are `open` or `in progress`: the bugs first, then by area, those
 `low` last; within a section by priority, then by number. Generated from the field lines of the
 issue files by `issues/generate.sh`, like [INDEX.md](INDEX.md) - never edit it by hand.
 
+## Bugs
+
+| No. | Status | Priority | Type | Issue |
+|---|---|---|---|---|
+| [02](02-the-header-of-deploy-sh-describes-another-project.md) | open | medium | bug | The comment at the top of scripts/deploy.sh describes the deployment of a PHP platform with a database, from configuration files in deploy/, while the script uploads public/ alone, with the settings of `.env.<environment>`. |
+
 ## Signatures
 
 | No. | Status | Priority | Type | Issue |
