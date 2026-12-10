@@ -1,0 +1,8 @@
+#!/bin/sh
+# Refuses a commit with prose wrapped against the rules: runs scripts/wrapping.sh, which checks the
+# lines added or changed against HEAD and untracked files whole, and names every line it finds. It
+# reads the working tree, not the index, so that a change left unstaged is checked as well.
+set -eu
+
+cd "$(git rev-parse --show-toplevel)"
+exec scripts/wrapping.sh

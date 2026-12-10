@@ -1,0 +1,19 @@
+#!/bin/sh
+# Brings issues/INDEX.md and issues/OPEN.md up to date whenever something in issues/ is part of the
+# commit: runs issues/generate.sh on the issue files and on issues/areas as they are staged, not as
+# they are in the working tree, and adds both overviews to the commit. An issue file whose fields
+# are missing or unknown refuses the commit, as generate.sh names it.
+set -eu
+
+cd "$(git rev-parse --show-toplevel)"
+if git diff --cached --quiet -- issues/; then
+    exit 0
+fi
+
+staged=$(mktemp -d)
+trap 'rm -rf "$staged"' EXIT
+mkdir -p "$staged/issues"
+git ls-files -z -- 'issues/[0-9]*.md' issues/areas \
+    | git checkout-index -z --stdin --prefix="$staged/"
+issues/generate.sh "$staged/issues"
+git add issues/INDEX.md issues/OPEN.md
