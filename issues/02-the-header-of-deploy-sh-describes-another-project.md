@@ -1,6 +1,6 @@
 # 02 — The header of deploy.sh describes another project
 
-**Status:** open
+**Status:** done
 **Type:** bug
 **Priority:** medium
 **Area:** Operations
@@ -28,3 +28,9 @@ and steps that do not exist here. What is documented has to be what happens.
 ## History
 
 **2026-12-10** Opened, from a comparison of the comment with the code of `scripts/deploy.sh`.
+
+**2026-12-10** The comment now describes what the script does. Found on the way and not changed
+here, since the code is not part of this issue: the usage lists the files of the environments by
+`basename "$file" .conf`, which prints `.env.prod` rather than `prod`, and lists `.env.example` as
+an environment as well; and the message for an `owner` of the wrong form still asks for
+`<customer>:<group>`, where the comment now says `<user>:<group>`.

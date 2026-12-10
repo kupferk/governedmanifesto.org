@@ -1,25 +1,21 @@
 #!/bin/sh
-# Deploys the platform to one of its environments: builds what runs there from the commit checked
-# out, uploads it, and brings the schema of the database there up to date.
+# Deploys the website to one of its environments: uploads public/ of the commit checked out.
 #
 #   scripts/deploy.sh <environment>
 #
-# The environment is the file `deploy/<environment>.conf`, such as `deploy/staging.conf`, which
-# sets three variables of the shell: `host`, the login of ssh on the server, `root@<server>`, since
-# Froxlor gives its customers no login of ssh; `directory`, the absolute path of the platform
-# there, which the remote shell expands, so that it holds no space; and `owner`, the customer who
-# owns the domain, as `<customer>:<group>`, the user PHP-FPM runs the website as.
+# The environment is the file `.env.<environment>` at the top of the repository, such as
+# `.env.prod`, which is not committed; `.env.example` shows its form. It sets three variables of the
+# shell: `host`, the login of ssh on the server, `root@<server>`, since the files are given to
+# another user there; `directory`, the absolute path of the website there, which the remote shell
+# expands, so that it holds no space; and `owner`, the user and group the web server reads the
+# website as, `<user>:<group>`.
 #
 # The build is made in a temporary directory from `git archive HEAD`, so that what is committed
-# alone goes, with the dependencies of composer.json and none of development. rsync uploads the
-# parts that run - bin/, config/, migrations/, public/, src/, templates/, vendor/ and the files of
-# Composer - into the directory, gives each the owner, not the user of the build, and every
-# directory the mode 755 and every file 644, whatever the umask of the build, so that the web
-# server can read what it serves; and it deletes in those directories what the build no longer
-# has, but config/config.php, which only the server has. Then bin/migrate.php runs there over ssh,
-# as the owner, by `runuser`, so that nothing it makes belongs to root. The deployment refuses a
-# working tree with changes not committed or files not added, which the build would leave out
-# unnoticed.
+# alone goes. rsync uploads its public/ into the directory, as `<directory>/public`, gives each file
+# the owner, not the user of the build, and every directory the mode 755 and every file 644,
+# whatever the umask of the build, so that the web server can read what it serves; and it deletes
+# there what the build no longer has. The deployment refuses a working tree with changes not
+# committed or files not added, which the build would leave out unnoticed.
 set -eu
 
 conf=.env.${1-}
