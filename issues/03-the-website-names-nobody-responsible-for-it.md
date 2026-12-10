@@ -1,6 +1,6 @@
 # 03 — The website names nobody responsible for it
 
-**Status:** open
+**Status:** done
 **Type:** feature
 **Priority:** high
 **Area:** Website
@@ -52,3 +52,13 @@ confirmed by them; this issue records the reading of the time, not legal advice.
 **2026-12-10** Opened, on request, from a look at every page of `public/`: none names a provider.
 The legal basis was checked against current secondary sources (§ 5 DDG, which replaced § 5 TMG,
 and § 18 MStV); the provider is to confirm which duties apply.
+
+**2026-12-10** Done. The provider is a private person, Dr. Kaya Kupferschmidt, who gave their name,
+address and email address for the page and decided that the page is in English and names them as
+responsible for the content under § 18 (2) MStV as well. `public/impressum.html`, titled "Legal
+Notice (Impressum)", names the provider under § 5 DDG and § 18 (1) MStV, the email address
+info@governedmanifesto.org for contact, and the person responsible for the content. It is linked
+as "Legal Notice" at the end of the navigation of every page; the footer is left as it is, since
+the navigation already reaches the page from every page. Not changed here, being outside this
+issue: the navigation of `index.html` has no link to the manifesto itself, unlike the other pages,
+and `principles.html` indents its body differently from the others.

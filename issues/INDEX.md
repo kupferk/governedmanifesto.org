@@ -10,7 +10,7 @@ issues are kept is described in [README.md](README.md); those open or in progres
 
 | No. | Status | Issue |
 |---|---|---|
-| [03](03-the-website-names-nobody-responsible-for-it.md) | open | No page of the website says who provides it, how to reach them or who is responsible for its content, as a legal notice (Impressum) would. |
+| [03](03-the-website-names-nobody-responsible-for-it.md) | done | No page of the website says who provides it, how to reach them or who is responsible for its content, as a legal notice (Impressum) would. |
 
 ## Signatures
 
