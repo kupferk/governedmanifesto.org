@@ -109,6 +109,15 @@ p { margin: 0 0 18px; }
 .faq dt { font-weight: bold; margin-top: 26px; }
 .faq dd { margin: 6px 0 0; }
 
+/* Notice */
+.notice {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  padding: 18px 22px 4px;
+  margin-bottom: 24px;
+}
+
 /* Form */
 form {
   text-align: left;

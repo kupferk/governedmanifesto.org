@@ -1,6 +1,6 @@
 # 01 — A signature is confirmed but sent nowhere
 
-**Status:** open
+**Status:** rejected
 **Type:** feature
 **Priority:** high
 **Area:** Signatures
@@ -46,3 +46,13 @@ email addresses, which need a privacy policy the website does not have yet.
 
 **2026-12-10** Opened, replacing the issue 01 taken over with the issue tracking from another
 project; recorded from the form and the script of `public/sign.html` as they are.
+
+**2026-12-10** Rejected: signatures are not stored, verified or published, in keeping with the
+manifesto, which values comprehensive documentation over working software. What was wrong is that
+the page claimed otherwise; it now says what it does. A notice above the form tells the person
+signing that signatures are not collected, that nothing they enter is sent or stored, and that this
+is a known and documented limitation. The form stays, so that the process of signing is complete;
+after it is submitted, the page says that the signature has been documented as not received, and
+issues no reference number. The fields have no name, so that nothing is submitted even without the
+script, and the endpoint and the script that sent to it are gone. Since no personal data are
+collected, the website needs no privacy policy for the signatures.

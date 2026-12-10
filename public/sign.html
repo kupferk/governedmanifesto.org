@@ -10,24 +10,27 @@
   <main class="text">
     <h2>Sign the Manifesto</h2>
 
-    <p>Commit yourself to accountable software development.
-      Your signature will be published once your details have been verified.</p>
+    <p>Commit yourself to accountable software development.</p>
+
+    <div class="notice" role="note">
+      <p><strong>Notice: Signatures are not collected.</strong></p>
+      <p>Nothing you enter on this page is sent or stored. This is a known
+        and documented limitation.</p>
+    </div>
 
     <!--
-      Set data-endpoint to the URL that should receive the signatures
-      (e.g. a form service or your own backend). The form posts as
-      application/x-www-form-urlencoded. Leave it empty to only show
-      the confirmation without sending anything.
+      Signatures are deliberately not collected (issue 01). The fields have
+      no name, so that nothing is submitted, not even without the script.
     -->
-    <form id="sign-form" data-endpoint="" novalidate>
+    <form id="sign-form" novalidate>
       <label for="name">Full name</label>
-      <input type="text" id="name" name="name" required autocomplete="name">
+      <input type="text" id="name" required autocomplete="name">
 
       <label for="organization">Organization</label>
-      <input type="text" id="organization" name="organization" autocomplete="organization">
+      <input type="text" id="organization" autocomplete="organization">
 
       <label for="role">Role</label>
-      <select id="role" name="role" required>
+      <select id="role" required>
         <option value="">Please select</option>
         <option>Software Development</option>
         <option>Architecture</option>
@@ -39,10 +42,10 @@
       </select>
 
       <label for="email">Email address</label>
-      <input type="email" id="email" name="email" required autocomplete="email">
+      <input type="email" id="email" required autocomplete="email">
 
       <div class="check">
-        <input type="checkbox" id="accept" name="accept" required>
+        <input type="checkbox" id="accept" required>
         <label for="accept">I have read the manifesto and its principles and accept them in their entirety.</label>
       </div>
 
@@ -52,8 +55,9 @@
 
     <div class="confirmation" id="confirmation" role="status">
       <p><strong>Thank you.</strong></p>
-      <p>Your signature has been received and is pending verification.</p>
-      <p class="small">Reference number: <span id="ref"></span></p>
+      <p>Your signature has been documented as not received.
+        Nothing was sent or stored.</p>
+      <p class="small">Reference number: none issued.</p>
     </div>
 
     <nav class="links" style="text-align:center">
@@ -75,17 +79,6 @@
       var error = document.getElementById('form-error');
       var confirmation = document.getElementById('confirmation');
 
-      function reference() {
-        var n = Math.floor(10000 + Math.random() * 90000);
-        return 'GM-' + new Date().getFullYear() + '-' + n;
-      }
-
-      function done() {
-        document.getElementById('ref').textContent = reference();
-        form.style.display = 'none';
-        confirmation.classList.add('visible');
-      }
-
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         error.textContent = '';
@@ -95,19 +88,8 @@
           return;
         }
 
-        var endpoint = form.getAttribute('data-endpoint');
-        if (!endpoint) { done(); return; }
-
-        fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: new URLSearchParams(new FormData(form)).toString()
-        }).then(function (res) {
-          if (!res.ok) throw new Error();
-          done();
-        }).catch(function () {
-          error.textContent = 'Your submission could not be processed. Please try again later.';
-        });
+        form.style.display = 'none';
+        confirmation.classList.add('visible');
       });
     })();
   </script>
