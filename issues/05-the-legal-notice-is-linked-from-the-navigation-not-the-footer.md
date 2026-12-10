@@ -1,6 +1,6 @@
 # 05 — The legal notice is linked from the navigation, not the footer
 
-**Status:** open
+**Status:** done
 **Type:** feature
 **Priority:** medium
 **Area:** Website
@@ -49,3 +49,14 @@ is commonly looked for in the footer of a page.
 **2026-12-10** Opened, on request: the "Legal Notice" link is to move from the navigation into the
 footer, directly after its present text, in the same type as that text and marked as a link only
 by its color.
+
+**2026-12-10** Done. "Legal Notice" is taken out of the navigation of every page and follows the
+sentence of the footer of every page directly, after a space, in the size and font of the footer.
+It is in the color of the links of the navigation, `--accent`, not underlined, and underlined when
+pointed at, as the links of the navigation are; these were the defaults proposed when the issue was
+opened, and taken on being asked to go ahead. On `impressum.html` the link to itself is marked with
+`aria-current="page"` and takes the color of the footer's text, as the navigation does with the
+page shown. The rule of `AGENTS.md` that a page added to `public/` is added to the navigation of
+every page now names the legal notice as linked from the footer instead. Not looked at in a browser
+here, since none is installed where the work was done. Not changed here, being outside this issue:
+`principles.html` ends without a final line feed.

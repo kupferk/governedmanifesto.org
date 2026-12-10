@@ -63,7 +63,8 @@ Every rule follows from a principle of the manifesto, and is held by a mechanism
   page, in the same commit. The main page, `index.html`, is the one exception: its navigation leaves
   out the main page itself, and the Twelve Principles and the signing of the manifesto, which it
   shows above the navigation instead, in larger type.
-- A page added to `public/` is added to the navigation of every page.
+- A page added to `public/` is added to the navigation of every page. The legal notice,
+  `impressum.html`, is linked from the footer of every page instead.
 
 ### Deliver when the release criteria are met
 

@@ -12,7 +12,7 @@ issues are kept is described in [README.md](README.md); those open or in progres
 |---|---|---|
 | [03](03-the-website-names-nobody-responsible-for-it.md) | done | No page of the website says who provides it, how to reach them or who is responsible for its content, as a legal notice (Impressum) would. |
 | [04](04-the-main-page-hides-its-next-steps-in-small-print.md) | done | The text of every page is set small, and the main page offers the Twelve Principles and the signing of the manifesto only as small links in the navigation at its bottom, alongside everything else. |
-| [05](05-the-legal-notice-is-linked-from-the-navigation-not-the-footer.md) | open | The link to the legal notice stands in the navigation of every page, among the pages of the manifesto, instead of in the footer, where a legal notice is commonly looked for. |
+| [05](05-the-legal-notice-is-linked-from-the-navigation-not-the-footer.md) | done | The link to the legal notice stands in the navigation of every page, among the pages of the manifesto, instead of in the footer, where a legal notice is commonly looked for. |
 
 ## Signatures
 
