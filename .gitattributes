@@ -1,0 +1,5 @@
+# Every text file is kept and checked out with the line feed alone as its line ending, on every
+# system: git tells the text from the binary files, such as the fonts. The hash of a migration is
+# taken of its file as uploaded, so that a migration checked out with other line endings would be
+# refused as changed.
+* text=auto eol=lf

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign the Manifesto – Governed Manifesto</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="text">
+    <h2>Sign the Manifesto</h2>
+
+    <p>Commit yourself to accountable software development.
+      Your signature will be published once your details have been verified.</p>
+
+    <!--
+      Set data-endpoint to the URL that should receive the signatures
+      (e.g. a form service or your own backend). The form posts as
+      application/x-www-form-urlencoded. Leave it empty to only show
+      the confirmation without sending anything.
+    -->
+    <form id="sign-form" data-endpoint="" novalidate>
+      <label for="name">Full name</label>
+      <input type="text" id="name" name="name" required autocomplete="name">
+
+      <label for="organization">Organization</label>
+      <input type="text" id="organization" name="organization" autocomplete="organization">
+
+      <label for="role">Role</label>
+      <select id="role" name="role" required>
+        <option value="">Please select</option>
+        <option>Software Development</option>
+        <option>Architecture</option>
+        <option>Quality Assurance</option>
+        <option>Compliance / Governance</option>
+        <option>Project / Program Management</option>
+        <option>Executive Management</option>
+        <option>Other</option>
+      </select>
+
+      <label for="email">Email address</label>
+      <input type="email" id="email" name="email" required autocomplete="email">
+
+      <div class="check">
+        <input type="checkbox" id="accept" name="accept" required>
+        <label for="accept">I have read the manifesto and its principles and accept them in their entirety.</label>
+      </div>
+
+      <button type="submit">Submit signature</button>
+      <p class="small" id="form-error" role="alert" style="margin-top:14px"></p>
+    </form>
+
+    <div class="confirmation" id="confirmation" role="status">
+      <p><strong>Thank you.</strong></p>
+      <p>Your signature has been received and is pending verification.</p>
+      <p class="small">Reference number: <span id="ref"></span></p>
+    </div>
+
+    <nav class="links" style="text-align:center">
+      <a href="index.html">Manifesto</a> ·
+      <a href="principles.html">Twelve Principles</a> ·
+      <a href="why.html">Why Now</a> ·
+      <a href="faq.html">FAQ</a> ·
+      <a href="sign.html" aria-current="page">Sign the Manifesto</a>
+    </nav>
+  </main>
+
+  <footer>
+    This declaration may be freely reproduced, provided it is reproduced in full and with attribution.
+  </footer>
+
+  <script>
+    (function () {
+      var form = document.getElementById('sign-form');
+      var error = document.getElementById('form-error');
+      var confirmation = document.getElementById('confirmation');
+
+      function reference() {
+        var n = Math.floor(10000 + Math.random() * 90000);
+        return 'GM-' + new Date().getFullYear() + '-' + n;
+      }
+
+      function done() {
+        document.getElementById('ref').textContent = reference();
+        form.style.display = 'none';
+        confirmation.classList.add('visible');
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        error.textContent = '';
+
+        if (!form.checkValidity()) {
+          error.textContent = 'Please complete all required fields and confirm your acceptance.';
+          return;
+        }
+
+        var endpoint = form.getAttribute('data-endpoint');
+        if (!endpoint) { done(); return; }
+
+        fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(new FormData(form)).toString()
+        }).then(function (res) {
+          if (!res.ok) throw new Error();
+          done();
+        }).catch(function () {
+          error.textContent = 'Your submission could not be processed. Please try again later.';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

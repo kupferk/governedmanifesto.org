@@ -1,0 +1,205 @@
+/* Manifesto for Governed Software Development */
+
+:root {
+  --paper: #f6f4ee;
+  --ink: #1f2328;
+  --muted: #5b6168;
+  --rule: rgba(31, 35, 40, 0.06);
+  --accent: #23395d;
+  --line: #d6d2c6;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--rule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", Times, serif;
+  line-height: 1.55;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 72px 24px 48px;
+  text-align: center;
+}
+
+h1 {
+  font-weight: normal;
+  font-size: 2.3rem;
+  line-height: 1.25;
+  margin: 0 0 40px;
+  letter-spacing: 0.01em;
+}
+
+h2 {
+  font-weight: normal;
+  font-size: 1.6rem;
+  margin: 0 0 28px;
+}
+
+h3 {
+  font-size: 1.1rem;
+  margin: 32px 0 8px;
+}
+
+p { margin: 0 0 18px; }
+
+.lead {
+  font-size: 1.25rem;
+  margin-bottom: 36px;
+}
+
+.values {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 36px;
+  font-size: 1.55rem;
+  line-height: 1.6;
+}
+
+.values li { margin: 6px 0; }
+
+.values strong { font-weight: bold; }
+
+.values .over {
+  font-style: normal;
+  color: var(--muted);
+}
+
+.tagline {
+  font-style: italic;
+  color: var(--muted);
+  margin-top: 40px;
+}
+
+/* Text pages */
+.text { text-align: left; }
+.text h1, .text h2 { text-align: center; }
+
+.principles {
+  padding-left: 1.6em;
+  font-size: 1.12rem;
+}
+
+.principles li { margin-bottom: 16px; padding-left: 6px; }
+
+.points { list-style: none; padding: 0; }
+
+.points li {
+  border-left: 3px solid var(--accent);
+  padding: 4px 0 4px 18px;
+  margin-bottom: 22px;
+}
+
+.points strong { display: block; margin-bottom: 2px; }
+
+.faq dt { font-weight: bold; margin-top: 26px; }
+.faq dd { margin: 6px 0 0; }
+
+/* Form */
+form {
+  text-align: left;
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 28px;
+  margin-top: 12px;
+}
+
+label { display: block; font-size: 0.95rem; margin: 16px 0 6px; }
+
+input[type="text"],
+input[type="email"],
+select {
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  border: 1px solid var(--line);
+  background: #fdfcf9;
+  color: var(--ink);
+}
+
+input:focus, select:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-top: 20px;
+}
+
+.check input { margin-top: 5px; }
+.check label { margin: 0; }
+
+button {
+  margin-top: 24px;
+  padding: 11px 26px;
+  font: inherit;
+  color: #fff;
+  background: var(--accent);
+  border: 0;
+  cursor: pointer;
+}
+
+button:hover { background: #1a2b47; }
+
+.confirmation {
+  display: none;
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 28px;
+  text-align: left;
+}
+
+.confirmation.visible { display: block; }
+
+.small { font-size: 0.9rem; color: var(--muted); }
+
+/* Navigation & footer */
+nav.links {
+  margin-top: 56px;
+  font-size: 1rem;
+}
+
+nav.links a {
+  color: var(--accent);
+  text-decoration: none;
+  margin: 0 10px;
+}
+
+nav.links a:hover { text-decoration: underline; }
+
+nav.links a[aria-current="page"] {
+  color: var(--ink);
+  pointer-events: none;
+}
+
+footer {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+  padding: 24px;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 600px) {
+  main { padding-top: 48px; }
+  h1 { font-size: 1.8rem; }
+  .values { font-size: 1.25rem; }
+  nav.links a { display: inline-block; margin: 6px 8px; }
+}
