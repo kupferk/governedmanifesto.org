@@ -25,8 +25,8 @@ set -eu
 conf=.env.${1-}
 cd "$(git rev-parse --show-toplevel)"
 if [ $# -ne 1 ] || [ ! -f "$conf" ]; then
-    echo "usage: deploy.sh <environment>, one of:" >&2
-    for file in deploy/*.conf; do
+    echo "usage: scripts/deploy.sh <environment>, one of:" >&2
+    for file in .env.*; do
         [ -f "$file" ] && basename "$file" .conf >&2
     done
     exit 2
