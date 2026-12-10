@@ -11,6 +11,7 @@ issues are kept is described in [README.md](README.md); those open or in progres
 | No. | Status | Issue |
 |---|---|---|
 | [03](03-the-website-names-nobody-responsible-for-it.md) | done | No page of the website says who provides it, how to reach them or who is responsible for its content, as a legal notice (Impressum) would. |
+| [04](04-the-main-page-hides-its-next-steps-in-small-print.md) | open | The text of every page is set small, and the main page offers the Twelve Principles and the signing of the manifesto only as small links in the navigation at its bottom, alongside everything else. |
 
 ## Signatures
 
